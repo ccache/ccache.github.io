@@ -65,15 +65,21 @@ table {
 <div id="header">
 <h1>Ccache news</h1>
 <div class="details">
-<span id="revnumber">version 4.14.3</span>
+<span id="revnumber">version 4.14.4</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
 <ul class="sectlevel1">
-<li><a href="#_ccache_4_14_3">Ccache 4.14.3</a>
+<li><a href="#_ccache_4_14_4">Ccache 4.14.4</a>
 <ul class="sectlevel2">
 <li><a href="#_bug_fixes_and_improvements">Bug fixes and improvements</a></li>
 <li><a href="#_test_improvements">Test improvements</a></li>
+</ul>
+</li>
+<li><a href="#_ccache_4_14_3">Ccache 4.14.3</a>
+<ul class="sectlevel2">
+<li><a href="#_bug_fixes_and_improvements_2">Bug fixes and improvements</a></li>
+<li><a href="#_test_improvements_2">Test improvements</a></li>
 <li><a href="#_documentation_improvements">Documentation improvements</a></li>
 </ul>
 </li>
@@ -82,7 +88,7 @@ table {
 <li><a href="#_compatibility_changes">Compatibility changes</a></li>
 <li><a href="#_bug_fixes">Bug fixes</a></li>
 <li><a href="#_build_improvements">Build improvements</a></li>
-<li><a href="#_test_improvements_2">Test improvements</a></li>
+<li><a href="#_test_improvements_3">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_14_1">Ccache 4.14.1</a>
@@ -90,7 +96,7 @@ table {
 <li><a href="#_new_deliverables">New deliverables</a></li>
 <li><a href="#_bug_fixes_2">Bug fixes</a></li>
 <li><a href="#_build_improvements_2">Build improvements</a></li>
-<li><a href="#_test_improvements_3">Test improvements</a></li>
+<li><a href="#_test_improvements_4">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_14">Ccache 4.14</a>
@@ -105,13 +111,13 @@ table {
 </li>
 <li><a href="#_ccache_4_13_6">Ccache 4.13.6</a>
 <ul class="sectlevel2">
-<li><a href="#_bug_fixes_and_improvements_2">Bug fixes and improvements</a></li>
-<li><a href="#_test_improvements_4">Test improvements</a></li>
+<li><a href="#_bug_fixes_and_improvements_3">Bug fixes and improvements</a></li>
+<li><a href="#_test_improvements_5">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_13_5">Ccache 4.13.5</a>
 <ul class="sectlevel2">
-<li><a href="#_bug_fixes_and_improvements_3">Bug fixes and improvements</a></li>
+<li><a href="#_bug_fixes_and_improvements_4">Bug fixes and improvements</a></li>
 <li><a href="#_build_improvements_4">Build improvements</a></li>
 <li><a href="#_documentation_improvements_3">Documentation improvements</a></li>
 </ul>
@@ -124,20 +130,20 @@ table {
 <li><a href="#_ccache_4_13_3">Ccache 4.13.3</a>
 <ul class="sectlevel2">
 <li><a href="#_new_deliverables_3">New deliverables</a></li>
-<li><a href="#_bug_fixes_and_improvements_4">Bug fixes and improvements</a></li>
+<li><a href="#_bug_fixes_and_improvements_5">Bug fixes and improvements</a></li>
 <li><a href="#_build_improvements_5">Build improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_13_2">Ccache 4.13.2</a>
 <ul class="sectlevel2">
 <li><a href="#_new_deliverables_4">New deliverables</a></li>
-<li><a href="#_bug_fixes_and_improvements_5">Bug fixes and improvements</a></li>
-<li><a href="#_test_improvements_5">Test improvements</a></li>
+<li><a href="#_bug_fixes_and_improvements_6">Bug fixes and improvements</a></li>
+<li><a href="#_test_improvements_6">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_13_1">Ccache 4.13.1</a>
 <ul class="sectlevel2">
-<li><a href="#_bug_fixes_and_improvements_6">Bug fixes and improvements</a></li>
+<li><a href="#_bug_fixes_and_improvements_7">Bug fixes and improvements</a></li>
 <li><a href="#_build_fixes">Build fixes</a></li>
 </ul>
 </li>
@@ -150,7 +156,7 @@ table {
 <li><a href="#_bug_fixes_4">Bug fixes</a></li>
 <li><a href="#_build_improvements_6">Build improvements</a></li>
 <li><a href="#_documentation_improvements_4">Documentation improvements</a></li>
-<li><a href="#_test_improvements_6">Test improvements</a></li>
+<li><a href="#_test_improvements_7">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_12_3">Ccache 4.12.3</a>
@@ -163,7 +169,7 @@ table {
 <ul class="sectlevel2">
 <li><a href="#_bug_fixes_6">Bug fixes</a></li>
 <li><a href="#_build_fixes_2">Build fixes</a></li>
-<li><a href="#_test_improvements_7">Test improvements</a></li>
+<li><a href="#_test_improvements_8">Test improvements</a></li>
 <li><a href="#_documentation_improvements_6">Documentation improvements</a></li>
 <li><a href="#_other">Other</a></li>
 </ul>
@@ -183,7 +189,7 @@ table {
 <li><a href="#_removed_features">Removed features</a></li>
 <li><a href="#_bug_fixes_8">Bug fixes</a></li>
 <li><a href="#_build_improvements_7">Build improvements</a></li>
-<li><a href="#_test_improvements_8">Test improvements</a></li>
+<li><a href="#_test_improvements_9">Test improvements</a></li>
 <li><a href="#_documentation_improvements_7">Documentation improvements</a></li>
 </ul>
 </li>
@@ -191,7 +197,7 @@ table {
 <ul class="sectlevel2">
 <li><a href="#_bug_fixes_9">Bug fixes</a></li>
 <li><a href="#_build_improvements_8">Build improvements</a></li>
-<li><a href="#_test_improvements_9">Test improvements</a></li>
+<li><a href="#_test_improvements_10">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_11_2">Ccache 4.11.2</a>
@@ -209,14 +215,14 @@ table {
 <li><a href="#_new_features_and_improvements_4">New features and improvements</a></li>
 <li><a href="#_bug_fixes_12">Bug fixes</a></li>
 <li><a href="#_build_improvements_9">Build improvements</a></li>
-<li><a href="#_test_improvements_10">Test improvements</a></li>
+<li><a href="#_test_improvements_11">Test improvements</a></li>
 <li><a href="#_documentation_improvements_8">Documentation improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_10_2">Ccache 4.10.2</a>
 <ul class="sectlevel2">
 <li><a href="#_build_improvements_10">Build improvements</a></li>
-<li><a href="#_test_improvements_11">Test improvements</a></li>
+<li><a href="#_test_improvements_12">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_10_1">Ccache 4.10.1</a>
@@ -245,7 +251,7 @@ table {
 <li><a href="#_bug_fixes_16">Bug fixes</a></li>
 <li><a href="#_build_improvements_13">Build improvements</a></li>
 <li><a href="#_documentation_improvements_11">Documentation improvements</a></li>
-<li><a href="#_test_improvements_12">Test improvements</a></li>
+<li><a href="#_test_improvements_13">Test improvements</a></li>
 <li><a href="#_other_improvements">Other improvements</a></li>
 </ul>
 </li>
@@ -260,7 +266,7 @@ table {
 <li><a href="#_bug_fixes_18">Bug fixes</a></li>
 <li><a href="#_build_improvements_15">Build improvements</a></li>
 <li><a href="#_documentation_improvements_12">Documentation improvements</a></li>
-<li><a href="#_test_improvements_13">Test improvements</a></li>
+<li><a href="#_test_improvements_14">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_8_1">Ccache 4.8.1</a>
@@ -296,14 +302,14 @@ table {
 <li><a href="#_bug_fixes_23">Bug fixes</a></li>
 <li><a href="#_other_minor_improvements_2">Other minor improvements</a></li>
 <li><a href="#_documentation_improvements_16">Documentation improvements</a></li>
-<li><a href="#_test_improvements_14">Test improvements</a></li>
+<li><a href="#_test_improvements_15">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_7_2">Ccache 4.7.2</a>
 <ul class="sectlevel2">
 <li><a href="#_bug_fixes_24">Bug fixes</a></li>
 <li><a href="#_build_improvements_16">Build improvements</a></li>
-<li><a href="#_test_improvements_15">Test improvements</a></li>
+<li><a href="#_test_improvements_16">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_7_1">Ccache 4.7.1</a>
@@ -320,7 +326,7 @@ table {
 <li><a href="#_removed_features_2">Removed features</a></li>
 <li><a href="#_bug_fixes_26">Bug fixes</a></li>
 <li><a href="#_build_improvements_18">Build improvements</a></li>
-<li><a href="#_test_improvements_16">Test improvements</a></li>
+<li><a href="#_test_improvements_17">Test improvements</a></li>
 <li><a href="#_documentation_improvements_17">Documentation improvements</a></li>
 </ul>
 </li>
@@ -328,14 +334,14 @@ table {
 <ul class="sectlevel2">
 <li><a href="#_bug_fixes_27">Bug fixes</a></li>
 <li><a href="#_build_improvements_19">Build improvements</a></li>
-<li><a href="#_test_improvements_17">Test improvements</a></li>
+<li><a href="#_test_improvements_18">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_6_2">Ccache 4.6.2</a>
 <ul class="sectlevel2">
 <li><a href="#_bug_fixes_28">Bug fixes</a></li>
 <li><a href="#_build_improvements_20">Build improvements</a></li>
-<li><a href="#_test_improvements_18">Test improvements</a></li>
+<li><a href="#_test_improvements_19">Test improvements</a></li>
 <li><a href="#_documentation_improvements_18">Documentation improvements</a></li>
 </ul>
 </li>
@@ -344,7 +350,7 @@ table {
 <li><a href="#_new_features">New features</a></li>
 <li><a href="#_bug_fixes_29">Bug fixes</a></li>
 <li><a href="#_build_improvements_21">Build improvements</a></li>
-<li><a href="#_test_improvements_19">Test improvements</a></li>
+<li><a href="#_test_improvements_20">Test improvements</a></li>
 <li><a href="#_documentation_improvements_19">Documentation improvements</a></li>
 </ul>
 </li>
@@ -353,7 +359,7 @@ table {
 <li><a href="#_new_features_2">New features</a></li>
 <li><a href="#_bug_fixes_30">Bug fixes</a></li>
 <li><a href="#_documentation_improvements_20">Documentation improvements</a></li>
-<li><a href="#_test_improvements_20">Test improvements</a></li>
+<li><a href="#_test_improvements_21">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_5_1">Ccache 4.5.1</a>
@@ -371,7 +377,7 @@ table {
 <li><a href="#_ccache_4_4_2">Ccache 4.4.2</a>
 <ul class="sectlevel2">
 <li><a href="#_bug_fixes_33">Bug fixes</a></li>
-<li><a href="#_test_improvements_21">Test improvements</a></li>
+<li><a href="#_test_improvements_22">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_4_1">Ccache 4.4.1</a>
@@ -379,7 +385,7 @@ table {
 <li><a href="#_new_features_4">New features</a></li>
 <li><a href="#_bug_fixes_34">Bug fixes</a></li>
 <li><a href="#_build_improvements_22">Build improvements</a></li>
-<li><a href="#_test_improvements_22">Test improvements</a></li>
+<li><a href="#_test_improvements_23">Test improvements</a></li>
 </ul>
 </li>
 <li><a href="#_ccache_4_4">Ccache 4.4</a>
@@ -725,13 +731,122 @@ table {
 </div>
 <div id="content">
 <div class="sect1">
+<h2 id="_ccache_4_14_4"><a class="anchor" href="#_ccache_4_14_4"></a>Ccache 4.14.4</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Release date: 2026-11-30</p>
+</div>
+<div class="sect2">
+<h3 id="_bug_fixes_and_improvements"><a class="anchor" href="#_bug_fixes_and_improvements"></a>Bug fixes and improvements</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Fixed tracking of headers included by indented MSVC include directives,
+preventing stale direct mode hits if such headers change.<br>
+<span class="small"><em>[contributed by Andreas Ringlstetter]</em></span></p>
+</li>
+<li>
+<p>Fixed false cache hits when a macro definition changes in the source or a
+header used to create an MSVC precompiled header with <code>/Yc</code>.<br>
+<span class="small"><em>[contributed by Dirk Reinbach]</em></span></p>
+</li>
+<li>
+<p>Made ccache fall back to MSVC for options that explicitly produce or consume
+C++20 modules. Ccache also tracks IFC files in the working directory for
+implicit imports.<br>
+<span class="small"><em>[contributed by Chris Burr]</em></span></p>
+</li>
+<li>
+<p>Made ccache fall back to the compiler for too hard MSVC option
+<code>/dynamicdeopt</code>.<br>
+<span class="small"><em>[contributed by Dirk Reinbach]</em></span></p>
+</li>
+<li>
+<p>Fixed a bug where compiling with <code>-v</code> could report the include search paths
+from an earlier compilation. This could cause CMake to detect the wrong
+implicit include directories.<br>
+<span class="small"><em>[contributed by Dmitry Sergeevich]</em></span></p>
+</li>
+<li>
+<p>Ccache now preserves hyperlinks in GCC diagnostics.<br>
+<span class="small"><em>[contributed by GitHub user Peter0x44 and Joel Rosdahl]</em></span></p>
+</li>
+<li>
+<p>Fixed preprocessing with <code>prefix_command_cpp</code> and multiple <code>-arch</code> options.<br>
+<span class="small"><em>[contributed by Andreas Ringlstetter]</em></span></p>
+</li>
+<li>
+<p>Fixed compiler identification when ccache is used as a launcher and the
+compiler path is itself a symlink or hard link to ccache.<br>
+<span class="small"><em>[contributed by Andreas Winther and Joel Rosdahl]</em></span></p>
+</li>
+<li>
+<p>Fixed fallback to the compiler when <code>DEPENDENCIES_OUTPUT</code>,
+<code>SUNPRO_DEPENDENCIES</code> or the MSVC variables <code>CL</code> or <code><em>CL</em></code> are set.<br>
+<span class="small"><em>[contributed by Dirk Reinbach]</em></span></p>
+</li>
+<li>
+<p>Made ccache fall back to the compiler when converting an argument path
+fails. Invalid character sequences count as bad compiler arguments and
+other system errors during argument processing count as internal errors.<br>
+<span class="small"><em>[contributed by GitHub user steve_cooks and Joel Rosdahl]</em></span></p>
+</li>
+<li>
+<p>Fixed cache hits with <code>-o /dev/null</code> and <code>file_clone</code> or <code>hard_link</code> so they
+leave the null device intact.<br>
+<span class="small"><em>[contributed by Dirk Reinbach]</em></span></p>
+</li>
+<li>
+<p>Ccache now updates the timestamps of files it clones or copies from the cache.
+On Windows, it now sets file timestamps with subsecond precision. Both changes
+help prevent unnecessary rebuilds.<br>
+<span class="small"><em>[contributed by Dirk Reinbach]</em></span></p>
+</li>
+<li>
+<p>Made ccache preserve successful compilations when serializing a result or
+storing a raw file fails. This covers cases such as concurrent MSVC
+compilations writing to the same <code>/sourceDependencies</code> output.<br>
+<span class="small"><em>[contributed by Dirk Reinbach and Joel Rosdahl]</em></span></p>
+</li>
+<li>
+<p>Fixed temporary file cleanup after failed local cache writes.<br>
+<span class="small"><em>[contributed by Joel Rosdahl]</em></span></p>
+</li>
+<li>
+<p>Made cache writes on Windows more reliable when antivirus or other software
+briefly holds files open. Ccache replaces open files when Windows allows it
+and retries renames on access or sharing errors.<br>
+<span class="small"><em>[contributed by Dirk Reinbach]</em></span></p>
+</li>
+<li>
+<p>Fixed error messages for failed renames and copies on Windows and prevented
+a crash when Windows has no message for an error code.<br>
+<span class="small"><em>[contributed by Dirk Reinbach]</em></span></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_test_improvements"><a class="anchor" href="#_test_improvements"></a>Test improvements</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Fixed storage helper tests in working directories with long paths.<br>
+<span class="small"><em>[contributed by Joel Rosdahl]</em></span></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_ccache_4_14_3"><a class="anchor" href="#_ccache_4_14_3"></a>Ccache 4.14.3</h2>
 <div class="sectionbody">
 <div class="paragraph">
 <p>Release date: 2026-11-08</p>
 </div>
 <div class="sect2">
-<h3 id="_bug_fixes_and_improvements"><a class="anchor" href="#_bug_fixes_and_improvements"></a>Bug fixes and improvements</h3>
+<h3 id="_bug_fixes_and_improvements_2"><a class="anchor" href="#_bug_fixes_and_improvements_2"></a>Bug fixes and improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -771,7 +886,7 @@ binary files and storing compilation results.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements"><a class="anchor" href="#_test_improvements"></a>Test improvements</h3>
+<h3 id="_test_improvements_2"><a class="anchor" href="#_test_improvements_2"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -888,7 +1003,7 @@ responding to a stop request.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_2"><a class="anchor" href="#_test_improvements_2"></a>Test improvements</h3>
+<h3 id="_test_improvements_3"><a class="anchor" href="#_test_improvements_3"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -979,7 +1094,7 @@ options instead of potentially caching compilations incorrectly.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_3"><a class="anchor" href="#_test_improvements_3"></a>Test improvements</h3>
+<h3 id="_test_improvements_4"><a class="anchor" href="#_test_improvements_4"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1238,7 +1353,7 @@ read.<br>
 <p>Release date: 2026-05-04</p>
 </div>
 <div class="sect2">
-<h3 id="_bug_fixes_and_improvements_2"><a class="anchor" href="#_bug_fixes_and_improvements_2"></a>Bug fixes and improvements</h3>
+<h3 id="_bug_fixes_and_improvements_3"><a class="anchor" href="#_bug_fixes_and_improvements_3"></a>Bug fixes and improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1254,7 +1369,7 @@ compiling a source file with no included files.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_4"><a class="anchor" href="#_test_improvements_4"></a>Test improvements</h3>
+<h3 id="_test_improvements_5"><a class="anchor" href="#_test_improvements_5"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1275,7 +1390,7 @@ ccache.<br>
 <p>Release date: 2026-04-26</p>
 </div>
 <div class="sect2">
-<h3 id="_bug_fixes_and_improvements_3"><a class="anchor" href="#_bug_fixes_and_improvements_3"></a>Bug fixes and improvements</h3>
+<h3 id="_bug_fixes_and_improvements_4"><a class="anchor" href="#_bug_fixes_and_improvements_4"></a>Bug fixes and improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1362,7 +1477,7 @@ documentation.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_bug_fixes_and_improvements_4"><a class="anchor" href="#_bug_fixes_and_improvements_4"></a>Bug fixes and improvements</h3>
+<h3 id="_bug_fixes_and_improvements_5"><a class="anchor" href="#_bug_fixes_and_improvements_5"></a>Bug fixes and improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1440,7 +1555,7 @@ header-only library.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_bug_fixes_and_improvements_5"><a class="anchor" href="#_bug_fixes_and_improvements_5"></a>Bug fixes and improvements</h3>
+<h3 id="_bug_fixes_and_improvements_6"><a class="anchor" href="#_bug_fixes_and_improvements_6"></a>Bug fixes and improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1469,7 +1584,7 @@ set.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_5"><a class="anchor" href="#_test_improvements_5"></a>Test improvements</h3>
+<h3 id="_test_improvements_6"><a class="anchor" href="#_test_improvements_6"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1500,7 +1615,7 @@ set.<br>
 <p>Release date: 2026-03-09</p>
 </div>
 <div class="sect2">
-<h3 id="_bug_fixes_and_improvements_6"><a class="anchor" href="#_bug_fixes_and_improvements_6"></a>Bug fixes and improvements</h3>
+<h3 id="_bug_fixes_and_improvements_7"><a class="anchor" href="#_bug_fixes_and_improvements_7"></a>Bug fixes and improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1734,7 +1849,7 @@ Windows.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_6"><a class="anchor" href="#_test_improvements_6"></a>Test improvements</h3>
+<h3 id="_test_improvements_7"><a class="anchor" href="#_test_improvements_7"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -1852,7 +1967,7 @@ when executing the compiler.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_7"><a class="anchor" href="#_test_improvements_7"></a>Test improvements</h3>
+<h3 id="_test_improvements_8"><a class="anchor" href="#_test_improvements_8"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -2133,7 +2248,7 @@ little-endian is supported.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_8"><a class="anchor" href="#_test_improvements_8"></a>Test improvements</h3>
+<h3 id="_test_improvements_9"><a class="anchor" href="#_test_improvements_9"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -2202,7 +2317,7 @@ ccache 4.10).<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_9"><a class="anchor" href="#_test_improvements_9"></a>Test improvements</h3>
+<h3 id="_test_improvements_10"><a class="anchor" href="#_test_improvements_10"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -2415,7 +2530,7 @@ the http storage backend.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_10"><a class="anchor" href="#_test_improvements_10"></a>Test improvements</h3>
+<h3 id="_test_improvements_11"><a class="anchor" href="#_test_improvements_11"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -2469,7 +2584,7 @@ stdout.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_11"><a class="anchor" href="#_test_improvements_11"></a>Test improvements</h3>
+<h3 id="_test_improvements_12"><a class="anchor" href="#_test_improvements_12"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -2957,7 +3072,7 @@ MSVC.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_12"><a class="anchor" href="#_test_improvements_12"></a>Test improvements</h3>
+<h3 id="_test_improvements_13"><a class="anchor" href="#_test_improvements_13"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -3092,7 +3207,7 @@ mode hit rate when <code>-v</code> is on the compiler command line.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_13"><a class="anchor" href="#_test_improvements_13"></a>Test improvements</h3>
+<h3 id="_test_improvements_14"><a class="anchor" href="#_test_improvements_14"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -3534,7 +3649,7 @@ are now added to the input hash.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_14"><a class="anchor" href="#_test_improvements_14"></a>Test improvements</h3>
+<h3 id="_test_improvements_15"><a class="anchor" href="#_test_improvements_15"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -3586,7 +3701,7 @@ permissions.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_15"><a class="anchor" href="#_test_improvements_15"></a>Test improvements</h3>
+<h3 id="_test_improvements_16"><a class="anchor" href="#_test_improvements_16"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -3962,7 +4077,7 @@ Internet when unavailable.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_16"><a class="anchor" href="#_test_improvements_16"></a>Test improvements</h3>
+<h3 id="_test_improvements_17"><a class="anchor" href="#_test_improvements_17"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -4041,7 +4156,7 @@ guide</a>.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_17"><a class="anchor" href="#_test_improvements_17"></a>Test improvements</h3>
+<h3 id="_test_improvements_18"><a class="anchor" href="#_test_improvements_18"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -4177,7 +4292,7 @@ the real compiler.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_18"><a class="anchor" href="#_test_improvements_18"></a>Test improvements</h3>
+<h3 id="_test_improvements_19"><a class="anchor" href="#_test_improvements_19"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -4362,7 +4477,7 @@ mode.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_19"><a class="anchor" href="#_test_improvements_19"></a>Test improvements</h3>
+<h3 id="_test_improvements_20"><a class="anchor" href="#_test_improvements_20"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -4510,7 +4625,7 @@ empty primary storage.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_20"><a class="anchor" href="#_test_improvements_20"></a>Test improvements</h3>
+<h3 id="_test_improvements_21"><a class="anchor" href="#_test_improvements_21"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -4649,7 +4764,7 @@ hits in some situations if it decides to disable the direct mode temporarily
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_21"><a class="anchor" href="#_test_improvements_21"></a>Test improvements</h3>
+<h3 id="_test_improvements_22"><a class="anchor" href="#_test_improvements_22"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -4729,7 +4844,7 @@ broken.<br>
 </div>
 </div>
 <div class="sect2">
-<h3 id="_test_improvements_22"><a class="anchor" href="#_test_improvements_22"></a>Test improvements</h3>
+<h3 id="_test_improvements_23"><a class="anchor" href="#_test_improvements_23"></a>Test improvements</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -8386,8 +8501,8 @@ internal errors.</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 4.14.3<br>
-Last updated 2026-11-08 21:34:19 +0100
+Version 4.14.4<br>
+Last updated 2026-11-30 20:49:35 +0100
 </div>
 </div>
 </body>
