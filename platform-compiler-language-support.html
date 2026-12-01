@@ -124,12 +124,12 @@ on contributions from the community.
 <tr>
 <td class="support-level-a">A</td>
 <td><a href="https://en.wikipedia.org/wiki/Linux">Linux</a> (GNU/Linux)</td>
-<td>Regularly tested on Ubuntu 22.04 and 24.04</td>
+<td>Regularly tested on Ubuntu 22.04/24.04/26.04</td>
 </tr>
 <tr>
 <td class="support-level-a">A</td>
 <td><a href="https://en.wikipedia.org/wiki/MacOS">macOS</a> (OS X)</td>
-<td>Regularly tested on macOS 15/26</a></td>
+<td>Regularly tested on macOS 15/26</td>
 </tr>
 <tr>
 <td class="support-level-a">A</td>
@@ -137,14 +137,14 @@ on contributions from the community.
 Windows native
 </td>
 <td>
-Regularly built with <a href="http://mingw-w64.org">Mingw-w64</a> and
-tested on Windows 2025
+Regularly tested on x86-64 (Windows Server 2022 and 2025) and
+ARM64 (Windows 11)
 </td>
 </tr>
 <tr>
 <td class="support-level-b">B</td>
 <td>
-Windows with <a href="https://www.msys2.org">MSYS2</a>
+Windows with the <a href="https://www.msys2.org/">MSYS2</a> POSIX runtime
 </td>
 <td></td>
 </tr>
@@ -178,7 +178,7 @@ issue</a>.
 <td class="support-level-a">A</td>
 <td><a href="https://clang.llvm.org">Clang</a></td>
 <td>
-See separate entry for clang-cl below
+Includes Apple Clang; see the separate entry for clang-cl below
 </td>
 </tr>
 <tr>
@@ -309,7 +309,7 @@ Also uppercase variants of extensions
 <td>
 C++ header
 (<code>.hh</code>, <code>.hpp</code>, <code>.hp</code>, <code>.hxx</code>,
-<code>.h++</code>, <code>.H</code>)
+<code>.h++</code>, <code>.H</code>, <code>.tcc</code>)
 </td>
 <td>
 For precompilation; also uppercase variants of extensions
@@ -329,7 +329,12 @@ C++ preprocessed
 <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/#introduction">CUDA</a>
 (<code>.cu</code>)
 </td>
-<td></td>
+<td>Tested with NVCC and Clang</td>
+</tr>
+<tr>
+<td class="support-level-b">B</td>
+<td>HIP (<code>.hip</code>)</td>
+<td>Covered by a conditional integration test with Clang</td>
 </tr>
 <tr>
 <td class="support-level-b">B</td>
@@ -357,7 +362,9 @@ C++ preprocessed
 <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/#introduction">CUDA</a> header
 (<code>.cuh</code>)
 </td>
-<td></td>
+<td>
+Compiling this header directly requires an explicit language option
+</td>
 </tr>
 </table>
 <p class="contribute">
@@ -386,9 +393,21 @@ issue</a>.
 <tr>
 <td class="support-level-a">A</td>
 <td>
-Windows native with <a href="http://mingw-w64.org">Mingw-w64</a>
+Windows native with <a href="https://www.mingw-w64.org/">MinGW-w64</a>
 </td>
-<td>Regularly tested on Windows 2025</td>
+<td>
+Release binaries are cross-compiled for x86-64 with GCC and for ARM64
+with LLVM-MinGW; CI also builds in MSYS2 UCRT64 and CLANGARM64
+</td>
+</tr>
+<tr>
+<td class="support-level-a">A</td>
+<td>
+Windows native with
+<a href="https://docs.microsoft.com/en-us/cpp/">MSVC</a> (Microsoft Visual
+C++)
+</td>
+<td>Built in CI with Visual Studio 2022 on x86-64 and Visual Studio 2026 on ARM64</td>
 </tr>
 <tr>
 <td class="support-level-b">B</td>
@@ -401,16 +420,7 @@ page on Repology</a>
 <tr>
 <td class="support-level-b">B</td>
 <td>
-Windows with <a href="https://www.msys2.org/">MSYS2</a>
-</td>
-<td></td>
-</tr>
-<tr>
-<td class="support-level-b">B</td>
-<td>
-Windows native with
-<a href="https://docs.microsoft.com/en-us/cpp/">MSVC</a> (Microsoft Visual
-C++)
+Windows with the <a href="https://www.msys2.org/">MSYS2</a> POSIX runtime
 </td>
 <td></td>
 </tr>
@@ -421,6 +431,7 @@ Want to add or correct something?
 issue</a>.
 </p>
 <h3 id="build_time_compilers">Compilers</h3>
+<p>Building ccache requires a C++20 compiler and a C99 compiler.</p>
 <table>
 <tr>
 <th>Level</th>
@@ -435,19 +446,19 @@ issue</a>.
 <tr>
 <td class="support-level-a">A</td>
 <td><a href="https://clang.llvm.org/">Clang</a></td>
-<td>Clang 12+</td>
+<td>Clang 12+. Apple Clang is regularly tested with Xcode 16.4 and 26.2</td>
 </tr>
 <tr>
-<td class="support-level-b">B</td>
-<td>Other C++20 compilers on Unix-like systems</td>
-<td></td>
-</tr>
-<tr>
-<td class="support-level-b">B</td>
+<td class="support-level-a">A</td>
 <td>
 <a href="https://docs.microsoft.com/en-us/cpp/">MSVC</a> (Microsoft Visual
 C++)
 </td>
+<td>Regularly built with Visual Studio 2022 and 2026</td>
+</tr>
+<tr>
+<td class="support-level-b">B</td>
+<td>Other C++20 compilers on Unix-like systems</td>
 <td></td>
 </tr>
 </table>
