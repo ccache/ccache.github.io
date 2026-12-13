@@ -4,169 +4,234 @@
 @{page_title = "Performance"}
 @empy.include("header.empy")
 
-<p>The performance of ccache depends on a lot of factors, which makes it quite
-hard to predict the improvement for a given use case. This page contains some
-different performance measurements that try to give an idea about the potential
-speedup.</p>
-
 <p>
-  It should also be noted that if the expected hit rate is low, there may be a
-  net performance loss when using ccache because of the overhead of cache misses
-  (typically 5%-20%, but just 1%-3% with depend mode enabled). Also, if the
-  build machine is short on memory compared to the amount of memory used by the
-  build tools (compiler, linker, etc), usage of ccache could decrease
-  performance due the fact that ccache's cached files may flush other files from
-  the OS's disk cache. See
-  <a href="http://www.mail-archive.com/ccache@@lists.samba.org/msg00576.html">this
-  mailing list post</a> by Christopher Tate for a good write-up on this issue.
-  So to sum it up: it is probably wise to perform some measurements with and
-  without ccache for your typical use case before enabling it!
+  These benchmarks time individual C++ compilations with ccache 4.14.4.
+  Each measurement times one compile command for a single source file.
 </p>
 
-<p>
-  The following measurements were made on a fairly standard Linux-based desktop
-  system with an Intel Core i5-4690K and a standard SSD disk.
-</p>
-
-<p>&ldquo;ccache 3.7.1 direct&rdquo; in the tables below means running ccache
-with direct mode enabled (which is the default) and &ldquo;ccache 3.7.1
-prepr.&rdquo; means running ccache with a disabled depend mode, thus falling
-back to the preprocessor mode. &ldquo;ccache 3.7.1 depend&rdquo; means running
-ccache with the depend mode enabled.</p>
-
-<p>
-  All results were gathered by timing 100 individual compilations and picking
-  the median result.
-</p>
-
-
-<h2>ccache.c</h2>
-
-<p>
-  Here are the results of building ccache's own
-  <a href="https://github.com/ccache/ccache/blob/v3.7.1/src/ccache.c">ccache.c</a>
-  with <code>-g -O2 -MD</code> and needed <code>-I</code> flags:
-</p>
+<h2><code>depfile.cpp</code></h2>
 
 <table class="perf">
-<tr>
-  <th class="empty"></th>
-  <th>Elapsed time</th>
-  <th>Percent</th>
-  <th>Factor</th>
-</tr>
-<tr>
-  <th>Without ccache</th>
-  <td class="num">0.6988 s</td>
-  <td class="num">100.00 %</td>
-  <td class="num">1.00 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 prepr., first time</th>
-  <td class="num">0.7251 s</td>
-  <td class="num">103.77 %</td>
-  <td class="num">0.96 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 prepr., second time</th>
-  <td class="num">0.0247 s</td>
-  <td class="num">3.53 %</td>
-  <td class="num">28.33 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 direct, first time</th>
-  <td class="num">0.7268 s</td>
-  <td class="num">104.01 %</td>
-  <td class="num">0.96 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 direct, second time</th>
-  <td class="num">0.0048 s</td>
-  <td class="num">0.69 %</td>
-  <td class="num">145.39 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 depend, first time</th>
-  <td class="num">0.7102 s</td>
-  <td class="num">101.64 %</td>
-  <td class="num">0.98 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 depend, second time</th>
-  <td class="num">0.0051 s</td>
-  <td class="num">0.73 %</td>
-  <td class="num">137.81 x</td>
-</tr>
+  <thead>
+    <tr>
+      <th scope="col">Cache result</th>
+      <th scope="col">Settings</th>
+      <th scope="col">Median</th>
+      <th scope="col">Min</th>
+      <th scope="col">Max</th>
+      <th scope="col">Median vs. baseline</th>
+    </tr>
+  </thead>
+  <tbody class="baseline">
+    <tr>
+      <th scope="rowgroup">Baseline</th>
+      <th scope="row">Without ccache</th>
+      <td class="num">1284.28&nbsp;ms</td>
+      <td class="num">1265.10&nbsp;ms</td>
+      <td class="num">1315.32&nbsp;ms</td>
+      <td class="num">0.0%</td>
+    </tr>
+  </tbody>
+  <tbody class="cache-miss">
+    <tr>
+      <th scope="rowgroup" rowspan="3">Cache miss</th>
+      <th scope="row">Direct mode disabled</th>
+      <td class="num">1367.01&nbsp;ms</td>
+      <td class="num">1346.55&nbsp;ms</td>
+      <td class="num">1399.29&nbsp;ms</td>
+      <td class="num">+6.4%</td>
+    </tr>
+    <tr>
+      <th scope="row">Direct mode enabled (the default)</th>
+      <td class="num">1377.06&nbsp;ms</td>
+      <td class="num">1358.31&nbsp;ms</td>
+      <td class="num">1406.16&nbsp;ms</td>
+      <td class="num">+7.2%</td>
+    </tr>
+    <tr>
+      <th scope="row">Depend mode enabled</th>
+      <td class="num">1297.50&nbsp;ms</td>
+      <td class="num">1270.20&nbsp;ms</td>
+      <td class="num">1337.71&nbsp;ms</td>
+      <td class="num">+1.0%</td>
+    </tr>
+  </tbody>
+  <tbody class="cache-hit">
+    <tr>
+      <th scope="rowgroup" rowspan="3">Cache hit</th>
+      <th scope="row">Direct mode disabled</th>
+      <td class="num">84.96&nbsp;ms</td>
+      <td class="num">83.92&nbsp;ms</td>
+      <td class="num">93.29&nbsp;ms</td>
+      <td class="num">&minus;93.4%</td>
+    </tr>
+    <tr>
+      <th scope="row">Direct mode enabled (the default)</th>
+      <td class="num">2.97&nbsp;ms</td>
+      <td class="num">2.73&nbsp;ms</td>
+      <td class="num">3.70&nbsp;ms</td>
+      <td class="num">&minus;99.8%</td>
+    </tr>
+    <tr>
+      <th scope="row">Depend mode enabled</th>
+      <td class="num">2.94&nbsp;ms</td>
+      <td class="num">2.73&nbsp;ms</td>
+      <td class="num">3.23&nbsp;ms</td>
+      <td class="num">&minus;99.8%</td>
+    </tr>
+  </tbody>
 </table>
 
-<p>As can be seen above, cache hits in the direct mode are about 5 times faster
-than in the preprocessor mode. The speedup compared to compiling without ccache
-is very large since the compilation costs a relatively large amount of CPU
-time. The overhead of cache misses can also be seen, but it's smaller for the
-depend mode.</p>
-
-<h2>c++_includes.cc</h2>
-
-<p>This is a test that aims to measure preprocessor-intensive compilation.
-Here, <a href="c++_includes.cc">c++_includes.cc</a> (a file including nine
-common include files from the C++ standard library) was compiled without any
-special flags other than <code>-MD</code> to enable usage of the depend
-mode:</p>
+<h2><code>includes.cpp</code></h2>
 
 <table class="perf">
-<tr>
-  <th class="empty"></th>
-  <th>Elapsed time</th>
-  <th>Percent</th>
-  <th>Factor</th>
-</tr>
-<tr>
-  <th>Without ccache</th>
-  <td class="num">0.2421 s</td>
-  <td class="num">100.00 %</td>
-  <td class="num">1.00 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 prepr., first time</th>
-  <td class="num">0.2892 s</td>
-  <td class="num">119.46 %</td>
-  <td class="num">0.84 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 prepr., second time</th>
-  <td class="num">0.0496 s</td>
-  <td class="num">19.65 %</td>
-  <td class="num">5.09 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 direct, first time</th>
-  <td class="num">0.2919 s</td>
-  <td class="num">120.58 %</td>
-  <td class="num">0.83 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 direct, second time</th>
-  <td class="num">0.0083 s</td>
-  <td class="num">3.35 %</td>
-  <td class="num">29.10 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 depend, first time</th>
-  <td class="num">0.2495 s</td>
-  <td class="num">103.08 %</td>
-  <td class="num">0.97 x</td>
-</tr>
-<tr>
-  <th>ccache 3.7.1 depend, second time</th>
-  <td class="num">0.0083 s</td>
-  <td class="num">3.41 %</td>
-  <td class="num">29.32 x</td>
-</tr>
+  <thead>
+    <tr>
+      <th scope="col">Cache result</th>
+      <th scope="col">Settings</th>
+      <th scope="col">Median</th>
+      <th scope="col">Min</th>
+      <th scope="col">Max</th>
+      <th scope="col">Median vs. baseline</th>
+    </tr>
+  </thead>
+  <tbody class="baseline">
+    <tr>
+      <th scope="rowgroup">Baseline</th>
+      <th scope="row">Without ccache</th>
+      <td class="num">203.40&nbsp;ms</td>
+      <td class="num">197.46&nbsp;ms</td>
+      <td class="num">278.69&nbsp;ms</td>
+      <td class="num">0.0%</td>
+    </tr>
+  </tbody>
+  <tbody class="cache-miss">
+    <tr>
+      <th scope="rowgroup" rowspan="3">Cache miss</th>
+      <th scope="row">Direct mode disabled</th>
+      <td class="num">241.48&nbsp;ms</td>
+      <td class="num">236.20&nbsp;ms</td>
+      <td class="num">286.54&nbsp;ms</td>
+      <td class="num">+18.7%</td>
+    </tr>
+    <tr>
+      <th scope="row">Direct mode enabled (the default)</th>
+      <td class="num">247.66&nbsp;ms</td>
+      <td class="num">241.66&nbsp;ms</td>
+      <td class="num">261.16&nbsp;ms</td>
+      <td class="num">+21.8%</td>
+    </tr>
+    <tr>
+      <th scope="row">Depend mode enabled</th>
+      <td class="num">211.53&nbsp;ms</td>
+      <td class="num">206.00&nbsp;ms</td>
+      <td class="num">289.43&nbsp;ms</td>
+      <td class="num">+4.0%</td>
+    </tr>
+  </tbody>
+  <tbody class="cache-hit">
+    <tr>
+      <th scope="rowgroup" rowspan="3">Cache hit</th>
+      <th scope="row">Direct mode disabled</th>
+      <td class="num">38.70&nbsp;ms</td>
+      <td class="num">37.70&nbsp;ms</td>
+      <td class="num">40.06&nbsp;ms</td>
+      <td class="num">&minus;81.0%</td>
+    </tr>
+    <tr>
+      <th scope="row">Direct mode enabled (the default)</th>
+      <td class="num">2.22&nbsp;ms</td>
+      <td class="num">2.07&nbsp;ms</td>
+      <td class="num">2.67&nbsp;ms</td>
+      <td class="num">&minus;98.9%</td>
+    </tr>
+    <tr>
+      <th scope="row">Depend mode enabled</th>
+      <td class="num">2.20&nbsp;ms</td>
+      <td class="num">2.05&nbsp;ms</td>
+      <td class="num">2.69&nbsp;ms</td>
+      <td class="num">&minus;98.9%</td>
+    </tr>
+  </tbody>
 </table>
 
-<p>The difference between direct and preprocessor mode hits is about a factor 6
-&mdash; slightly higher than for the ccache.c test because the preprocessor
-overhead is higher. The depend mode really shines here since it avoids making
-costly preprocessor calls.</p>
+<h2>How the benchmark was run</h2>
+
+<p>
+  The benchmark ran in December 2026 on Ubuntu 24.04.5 LTS with an Intel
+  Core i5-13600K and GCC 13.3.0. The source files, outputs and local caches
+  were on ext4. The benchmark ran one compile command at a time with
+  <code>-c</code> to stop after producing the object file. The timed commands
+  were pinned to logical CPU 8 on a P-core with <code>taskset</code>.
+</p>
+
+<p>
+  <code>depfile.cpp</code> uses the Release compiler flags from the
+  <a href="https://github.com/ccache/ccache/tree/v4.14.4">ccache 4.14.4
+  source release</a>. <a href="includes.cpp"><code>includes.cpp</code></a>
+  exercises preprocessing by including nine standard library headers. Both
+  compilations use <code>-MD</code> to generate dependency files for depend
+  mode.
+</p>
+
+<p>
+  The script seeds a separate cache for each configuration with an untimed
+  compilation, which also warms the OS file cache. It runs 30 trials per
+  configuration and cache state for
+  <code>depfile.cpp</code> and 100 for <code>includes.cpp</code>, rotating
+  the order each round. It deletes the compiler outputs before each trial
+  and uses a fresh cache directory for each empty-cache trial. The script
+  verifies each expected hit or miss after timing the compilation.
+</p>
+
+<h2>Reproduce the benchmark</h2>
+
+<p>
+  Download the <a href="performance-benchmark" download>benchmark script</a>,
+  and the <a href="includes.cpp">header-heavy source file</a>. The
+  <a href="performance-benchmark.csv">raw results</a> include every timing
+  and cache outcome. The commands below use
+  Python 3.9 or later, GCC, CMake, Ninja, local ccache build dependencies and
+  an installed ccache 4.14.4 at <code>/path/to/ccache</code>. Run them from a
+  ccache Git repository containing the <code>v4.14.4</code> tag. CMake
+  configuration generates the compiler command for <code>depfile.cpp</code>.
+  Replace CPU 0 if you want to use a different logical CPU.
+</p>
+
+@# Encode recipe indentation because the Makefile strips leading spaces.
+<pre><code>work=$(mktemp -d)
+mkdir "$work/src"
+git archive v4.14.4 | tar -x -C "$work/src"
+cmake -S "$work/src" -B "$work/build" -G Ninja \
+&#32;&#32;-DCMAKE_BUILD_TYPE=Release -DDEPS=LOCAL \
+&#32;&#32;-DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++ \
+&#32;&#32;-DENABLE_TESTING=OFF -DENABLE_DOCUMENTATION=OFF
+chmod +x /path/to/performance-benchmark
+TMPDIR="$work" taskset -c 0 /path/to/performance-benchmark \
+&#32;&#32;"$work/build/compile_commands.json" /path/to/ccache \
+&#32;&#32;/path/to/includes.cpp</code></pre>
+
+<p>
+  The default configuration tries a direct lookup first, then falls back to
+  preprocessor mode. The two variants set <code>CCACHE_NODIRECT=1</code> and
+  <code>CCACHE_DEPEND=1</code>, respectively. Depend mode uses the compiler's
+  dependency file and skips the preprocessor fallback. See the manual sections
+  on <a href="manual/latest.html#_the_direct_mode">direct mode</a> and
+  <a href="manual/latest.html#_the_depend_mode">depend mode</a>.
+</p>
+
+<h2>Measure your own compilation</h2>
+
+<p>
+  Pick a representative source file and time its compile command without
+  ccache, with an empty ccache directory and with that directory populated.
+  Keep the compiler and flags fixed, remove the compiler outputs before each
+  run and check <code>ccache --show-stats</code> to verify the cache outcome.
+</p>
+
+<p>
+  The <a href="https://github.com/ccache/ccache.github.io/blob/e4a84ff73c23488ff728e1488629f3821892a32f/performance.empy">ccache
+  3.7.1 single-file benchmark results</a> are available in the website history.
+</p>
 
 @empy.include("footer.empy")

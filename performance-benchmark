@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+
+"""Measure individual C++ compilations with and without ccache."""
+
+import argparse
+import csv
+import json
+import os
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+import tempfile
+import time
+
+
+MODES = {
+    "baseline": None,
+    "default": {},
+    "no-direct": {"CCACHE_NODIRECT": "1"},
+    "depend": {"CCACHE_DEPEND": "1"},
+}
+COUNTERS = ("direct_cache_hit", "preprocessed_cache_hit", "cache_miss")
+
+
+def benchmark(writer, name, command, cwd, rounds, ccache, env):
+    scenarios = [("baseline", "off")] + [
+        (mode, state)
+        for mode in MODES
+        if mode != "baseline"
+        for state in ("empty", "populated")
+    ]
+    with tempfile.TemporaryDirectory(prefix="ccache-benchmark-") as directory:
+        root = Path(directory)
+        obj = root / "benchmark.o"
+        command = [*command, "-MD", "-o", str(obj)]
+
+        def run(mode, cache):
+            obj.unlink(missing_ok=True)
+            obj.with_suffix(".d").unlink(missing_ok=True)
+            mode_env = MODES[mode]
+            trial_env = env | {"CCACHE_DIR": str(cache)} | (mode_env or {})
+            args = command if mode_env is None else [ccache, *command]
+            if mode_env is not None:
+                subprocess.run(
+                    [ccache, "--zero-stats"],
+                    env=trial_env,
+                    check=True,
+                    stdout=subprocess.DEVNULL,
+                )
+            start = time.perf_counter()
+            subprocess.run(args, cwd=cwd, env=trial_env, check=True)
+            elapsed = time.perf_counter() - start
+            if mode_env is None:
+                return elapsed, ("",) * len(COUNTERS)
+            output = subprocess.check_output(
+                [ccache, "--print-stats"],
+                env=trial_env,
+                text=True,
+            )
+            stats = dict(line.split("\t") for line in output.splitlines())
+            return elapsed, tuple(int(stats[key]) for key in COUNTERS)
+
+        for mode in MODES:
+            if mode != "baseline":
+                _, counts = run(mode, root / f"{mode}-populated")
+                if counts != (0, 0, 1):
+                    raise RuntimeError(
+                        f"{name}, {mode} seed: expected one miss, got {counts}"
+                    )
+
+        for index in range(rounds):
+            offset = index % len(scenarios)
+            for mode, state in scenarios[offset:] + scenarios[:offset]:
+                cache = root / f"{mode}-{state}"
+                if state == "empty":
+                    cache = root / f"{mode}-{state}-{index}"
+                elapsed, counts = run(mode, cache)
+                if state == "empty":
+                    expected = (0, 0, 1)
+                elif state == "populated":
+                    expected = (0, 1, 0) if mode == "no-direct" else (1, 0, 0)
+                else:
+                    expected = ("",) * len(COUNTERS)
+                if counts != expected:
+                    raise RuntimeError(
+                        f"{name}, {mode}, {state}: expected {expected}, got {counts}"
+                    )
+                writer.writerow(
+                    (name, index + 1, mode, state, f"{elapsed:.6f}", *counts)
+                )
+                sys.stdout.flush()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "compile_commands", type=Path, help="CMake compile_commands.json"
+    )
+    parser.add_argument("ccache", type=Path, help="ccache 4.14.4 executable")
+    parser.add_argument("includes", type=Path, help="includes.cpp")
+    args = parser.parse_args()
+    ccache = args.ccache.resolve(strict=True)
+    includes = args.includes.resolve(strict=True)
+    env = {
+        key: value for key, value in os.environ.items() if not key.startswith("CCACHE_")
+    }
+    env["CCACHE_CONFIGPATH"] = os.devnull
+
+    commands = json.loads(args.compile_commands.read_text())
+    (entry,) = (
+        entry for entry in commands if entry["file"].endswith("/ccache/depfile.cpp")
+    )
+    command = shlex.split(entry["command"])
+    output_index = command.index("-o")
+    del command[output_index : output_index + 2]
+
+    writer = csv.writer(sys.stdout, lineterminator="\n")
+    writer.writerow(("source", "round", "mode", "cache", "seconds", *COUNTERS))
+    benchmark(writer, "depfile.cpp", command, entry["directory"], 30, ccache, env)
+    benchmark(
+        writer,
+        "includes.cpp",
+        [command[0], "-std=c++20", "-c", str(includes)],
+        includes.parent,
+        100,
+        ccache,
+        env,
+    )
+
+
+if __name__ == "__main__":
+    main()

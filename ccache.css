@@ -188,6 +188,21 @@ td.num {
     text-align: right;
 }
 
+.perf .baseline th,
+.perf .baseline td {
+    background-color: #e8f1fb;
+}
+
+.perf .cache-miss th,
+.perf .cache-miss td {
+    background-color: #fff3e0;
+}
+
+.perf .cache-hit th,
+.perf .cache-hit td {
+    background-color: #e8f4ee;
+}
+
 .support-level-a {
     background: #091;
     color: #fff;
