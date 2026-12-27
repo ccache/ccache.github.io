@@ -188,6 +188,16 @@ td.num {
     text-align: right;
 }
 
+#storage-helpers-table th:nth-child(-n+3),
+#storage-helpers-table td:nth-child(-n+3) {
+    width: 0;
+}
+
+#storage-helpers-table th:nth-child(-n+2),
+#storage-helpers-table td:nth-child(-n+2) {
+    white-space: nowrap;
+}
+
 .perf .baseline th,
 .perf .baseline td {
     background-color: #e8f1fb;

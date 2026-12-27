@@ -21,7 +21,7 @@
 
 <h2>Available storage helpers</h2>
 
-<table>
+<table id="storage-helpers-table">
   <tr>
     <th>Protocol(s)</th>
     <th>Project</th>
@@ -29,13 +29,13 @@
     <th>Notes</th>
   </tr>
   <tr>
-    <td><code>http</code>, <code>https</code></td>
+    <td><code>http<br/>https</code></td>
     <td><a href="https://github.com/ccache/ccache-storage-http-cpp">ccache/ccache-storage-http-cpp</a></td>
     <td>No</td>
     <td>Reference implementation (C++)</td>
   </tr>
   <tr>
-    <td><code>http</code>, <code>https</code></td>
+    <td><code>http<br/>https</code></td>
     <td><a href="https://github.com/ccache/ccache-storage-http-go">ccache/ccache-storage-http-go</a></td>
     <td>Yes</td>
     <td>Reference implementation (Go)</td>
@@ -47,7 +47,7 @@
     <td><a href="https://www.oracle.com/cloud/storage/object-storage/">Oracle Cloud Infrastructure (OCI) Object Storage</a></td>
   </tr>
   <tr>
-    <td><code>redis</code>, <code>rediss</code>, <code>redis+unix</code></td>
+    <td><code>redis<br/>rediss<br/>redis+unix</code></td>
     <td><a href="https://github.com/ccache/ccache-storage-redis">ccache/ccache-storage-redis</a></td>
     <td>Yes</td>
     <td>
