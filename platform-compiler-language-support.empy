@@ -23,11 +23,11 @@
 
 <table>
   <tr>
-    <th>Support</th>
+    <th>Level</th>
     <th>Description</th>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       Supported. Built and tested regularly and before new releases. High
       attention to bug reports.
@@ -61,17 +61,17 @@
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td><a href="https://en.wikipedia.org/wiki/Linux">Linux</a> (GNU/Linux)</td>
     <td>Regularly tested on Ubuntu 22.04/24.04/26.04</td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td><a href="https://en.wikipedia.org/wiki/MacOS">macOS</a> (OS X)</td>
     <td>Regularly tested on macOS 15/26</td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       Windows native
     </td>
@@ -112,26 +112,26 @@
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td><a href="https://gcc.gnu.org">GCC</a></td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td><a href="https://clang.llvm.org">Clang</a></td>
     <td>
       Includes Apple Clang; see the separate entry for clang-cl below
     </td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       <a href="https://docs.microsoft.com/en-us/cpp/">MSVC</a> (Microsoft Visual C++)
     </td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/#introduction">NVCC</a>
       (Nvidia CUDA compiler)
@@ -216,7 +216,7 @@
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>Assembler (<code>.s</code>, <code>.sx</code>, <code>.S</code>)</td>
     <td>
       <code>.sx</code> and <code>.S</code> are assembler with a C preprocessor
@@ -224,22 +224,22 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>C (<code>.c</code>)</td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>C header (<code>.h</code>)</td>
     <td>For precompilation</td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>C preprocessed (<code>.i</code>)</td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       C++
       (<code>.cc</code>, <code>.cpp</code>, <code>.cp</code>, <code>.cxx</code>,
@@ -250,7 +250,7 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       C++ header
       (<code>.hh</code>, <code>.hpp</code>, <code>.hp</code>, <code>.hxx</code>,
@@ -261,7 +261,7 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       C++ preprocessed
       (<code>.ii</code>)
@@ -269,7 +269,7 @@
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/#introduction">CUDA</a>
       (<code>.cu</code>)
@@ -330,17 +330,17 @@
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td><a href="https://en.wikipedia.org/wiki/Linux">Linux</a> (GNU/Linux)</td>
     <td>Regularly tested on Ubuntu 22.04/24.04/26.04</td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td><a href="https://en.wikipedia.org/wiki/MacOS">macOS</a> (OS X)</td>
     <td>Regularly tested on macOS 15/26</td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       Windows native with <a href="https://www.mingw-w64.org/">MinGW-w64</a>
     </td>
@@ -350,7 +350,7 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       Windows native with
       <a href="https://docs.microsoft.com/en-us/cpp/">MSVC</a> (Microsoft Visual
@@ -392,17 +392,17 @@
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td><a href="https://gcc.gnu.org/">GCC</a></td>
     <td>GCC 10+</td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td><a href="https://clang.llvm.org/">Clang</a></td>
     <td>Clang 12+. Apple Clang is regularly tested with Xcode 16.4 and 26.2</td>
   </tr>
   <tr>
-    <td class="support-level-supported">Supported</td>
+    <td class="support-level-full">Full</td>
     <td>
       <a href="https://docs.microsoft.com/en-us/cpp/">MSVC</a> (Microsoft Visual
       C++)
