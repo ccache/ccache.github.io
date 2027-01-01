@@ -23,18 +23,18 @@
 
 <table>
   <tr>
-    <th>Level</th>
+    <th>Support</th>
     <th>Description</th>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       Supported. Built and tested regularly and before new releases. High
       attention to bug reports.
     </td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>
       Partially supported. Not part of the test procedure before a new release,
       but known to work in many scenarios. Bug fixing and testing might depend
@@ -42,8 +42,11 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-c">C</td>
-    <td>Not officially supported. Has known compatibility gaps. May work in some scenarios</td>
+    <td class="support-level-none">None</td>
+    <td>
+      Not officially supported. Has known compatibility gaps. May work in some
+      scenarios.
+    </td>
   </tr>
 </table>
 
@@ -53,22 +56,22 @@
 
 <table>
   <tr>
-    <th>Level</th>
+    <th>Support</th>
     <th>Platform</th>
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td><a href="https://en.wikipedia.org/wiki/Linux">Linux</a> (GNU/Linux)</td>
     <td>Regularly tested on Ubuntu 22.04/24.04/26.04</td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td><a href="https://en.wikipedia.org/wiki/MacOS">macOS</a> (OS X)</td>
     <td>Regularly tested on macOS 15/26</td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       Windows native
     </td>
@@ -78,14 +81,14 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>
       Windows with the <a href="https://www.msys2.org/">MSYS2</a> POSIX runtime
     </td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>Other Unix-like platforms</td>
     <td>
       See also the <a href="https://repology.org/project/ccache/versions">ccache
@@ -104,31 +107,31 @@
 
 <table>
   <tr>
-    <th>Level</th>
+    <th>Support</th>
     <th>Compiler</th>
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td><a href="https://gcc.gnu.org">GCC</a></td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td><a href="https://clang.llvm.org">Clang</a></td>
     <td>
       Includes Apple Clang; see the separate entry for clang-cl below
     </td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       <a href="https://docs.microsoft.com/en-us/cpp/">MSVC</a> (Microsoft Visual C++)
     </td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/#introduction">NVCC</a>
       (Nvidia CUDA compiler)
@@ -136,7 +139,7 @@
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>
       <a href="https://www.intel.com/content/www/us/en/developer/tools/oneapi/dpc-compiler.html">Intel
       C++ compiler</a> (ICX/ICC/ICPC)
@@ -144,14 +147,14 @@
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>
       <a href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/q/qcc.html">QNX</a> (qcc/q++)
     </td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>
       Some <a href="https://www.edg.com">EDG</a>-based compilers,
       e.g. <a href="https://www.ghs.com/products/compiler.html">GHS</a> (Green
@@ -160,7 +163,7 @@
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>
       <a href="https://clang.llvm.org/docs/MSVCCompatibility.html">clang-cl</a>
       (MSVC compatibility for Clang)
@@ -168,7 +171,7 @@
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>
       <a href="https://www.intel.com/content/www/us/en/developer/tools/oneapi/dpc-compiler.html">icx-cl</a>
       (MSVC compatibility for ICX)
@@ -176,7 +179,7 @@
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-c">C</td>
+    <td class="support-level-none">None</td>
     <td>
       <a href="https://ispc.github.io">ISPC</a> (Intel Implicit SPMD Program
       Compiler)
@@ -184,7 +187,7 @@
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-c">C</td>
+    <td class="support-level-none">None</td>
     <td>
       <a href="https://en.wikipedia.org/wiki/TASKING">TASKING VX-toolset for
       TriCore</a> (ctc, cctc)
@@ -192,7 +195,7 @@
     <td>See <a href="https://github.com/ccache/ccache/pull/942">ccache PR #942</a></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>Other GCC-like compilers</td>
     <td></td>
   </tr>
@@ -208,12 +211,12 @@
 
 <table>
   <tr>
-    <th>Level</th>
+    <th>Support</th>
     <th>Language</th>
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>Assembler (<code>.s</code>, <code>.sx</code>, <code>.S</code>)</td>
     <td>
       <code>.sx</code> and <code>.S</code> are assembler with a C preprocessor
@@ -221,22 +224,22 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>C (<code>.c</code>)</td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>C header (<code>.h</code>)</td>
     <td>For precompilation</td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>C preprocessed (<code>.i</code>)</td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       C++
       (<code>.cc</code>, <code>.cpp</code>, <code>.cp</code>, <code>.cxx</code>,
@@ -247,7 +250,7 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       C++ header
       (<code>.hh</code>, <code>.hpp</code>, <code>.hp</code>, <code>.hxx</code>,
@@ -258,7 +261,7 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       C++ preprocessed
       (<code>.ii</code>)
@@ -266,7 +269,7 @@
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/#introduction">CUDA</a>
       (<code>.cu</code>)
@@ -274,32 +277,32 @@
     <td>Tested with NVCC and Clang</td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>HIP (<code>.hip</code>)</td>
     <td>Covered by a conditional integration test with Clang</td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>Objective-C (<code>.m</code>)</td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>Objective-C preprocessed (<code>.mi</code>)</td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>Objective-C++ (<code>.mm</code>, <code>.M</code>)</td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>Objective-C++ preprocessed (<code>.mii</code>)</td>
     <td></td>
   </tr>
   <tr>
-    <td class="support-level-c">C</td>
+    <td class="support-level-none">None</td>
     <td>
       <a href="https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/#introduction">CUDA</a> header
       (<code>.cuh</code>)
@@ -322,22 +325,22 @@
 
 <table>
   <tr>
-    <th>Level</th>
+    <th>Support</th>
     <th>Platform</th>
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td><a href="https://en.wikipedia.org/wiki/Linux">Linux</a> (GNU/Linux)</td>
     <td>Regularly tested on Ubuntu 22.04/24.04/26.04</td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td><a href="https://en.wikipedia.org/wiki/MacOS">macOS</a> (OS X)</td>
     <td>Regularly tested on macOS 15/26</td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       Windows native with <a href="https://www.mingw-w64.org/">MinGW-w64</a>
     </td>
@@ -347,7 +350,7 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       Windows native with
       <a href="https://docs.microsoft.com/en-us/cpp/">MSVC</a> (Microsoft Visual
@@ -356,7 +359,7 @@
     <td>Built in CI with Visual Studio 2022 on x86-64 and Visual Studio 2026 on ARM64</td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>Other Unix-like platforms</td>
     <td>
       See also the <a href="https://repology.org/project/ccache/versions">ccache
@@ -364,7 +367,7 @@
     </td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>
       Windows with the <a href="https://www.msys2.org/">MSYS2</a> POSIX runtime
     </td>
@@ -384,22 +387,22 @@
 
 <table>
   <tr>
-    <th>Level</th>
+    <th>Support</th>
     <th>Compiler</th>
     <th>Notes</th>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td><a href="https://gcc.gnu.org/">GCC</a></td>
     <td>GCC 10+</td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td><a href="https://clang.llvm.org/">Clang</a></td>
     <td>Clang 12+. Apple Clang is regularly tested with Xcode 16.4 and 26.2</td>
   </tr>
   <tr>
-    <td class="support-level-a">A</td>
+    <td class="support-level-supported">Supported</td>
     <td>
       <a href="https://docs.microsoft.com/en-us/cpp/">MSVC</a> (Microsoft Visual
       C++)
@@ -407,7 +410,7 @@
     <td>Regularly built with Visual Studio 2022 and 2026</td>
   </tr>
   <tr>
-    <td class="support-level-b">B</td>
+    <td class="support-level-partial">Partial</td>
     <td>Other C++20 compilers on Unix-like systems</td>
     <td></td>
   </tr>

@@ -213,20 +213,20 @@ td.num {
     background-color: #e8f4ee;
 }
 
-.support-level-a {
+.support-level-supported {
     background: #091;
     color: #fff;
     text-align: center;
 }
 
-.support-level-b {
+.support-level-partial {
     background: #6a906e;
     background: #93ad96;
     color: #fff;
     text-align: center;
 }
 
-.support-level-c {
+.support-level-none {
     background: #910;
     color: #fff;
     text-align: center;
